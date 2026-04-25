@@ -1,0 +1,33 @@
+FAULTS AND CORRECTIONS
+
+Fault 1:
+Method: is_identifier
+Input: "abc123"
+Expected: true
+Actual: false
+Problem: The method returns false even after a valid identifier is processed.
+Correction: After the while loop finishes successfully, return true.
+
+Fault 2:
+Method: is_identifier
+Input: "123abc"
+Expected: false
+Actual: true
+Problem: The method returns true when the first character is not a letter.
+Correction: In the else branch, return false.
+
+Fault 3:
+Method: is_num_constant
+Input: "123"
+Expected: true
+Actual: Program crashed with StringIndexOutOfBoundsException
+Problem: The method checks str.charAt(i+1), which can go out of bounds.
+Correction: Check str.charAt(i), not str.charAt(i+1).
+
+Fault 4:
+Method: token_type
+Input: "@@@"
+Expected: error
+Actual: identifier
+Problem: Because is_identifier incorrectly returns true for invalid identifiers, token_type classifies "@@@" as identifier.
+Correction: Fix is_identifier so invalid tokens return false.

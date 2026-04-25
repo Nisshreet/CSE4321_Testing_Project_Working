@@ -1,0 +1,198 @@
+TEST CASES — Printtokens.java
+
+Format:
+Test Case ID:
+Method:
+Test Path:
+Input:
+Expected Output:
+
+Test Case 1:
+Method: is_keyword
+Test Path: true branch
+Input: "and"
+Expected Output: true
+
+Test Case 2:
+Method: is_keyword
+Test Path: false branch
+Input: "hello"
+Expected Output: false
+
+Test Case 3:
+Method: is_identifier
+Test Path: valid identifier path
+Input: "abc123"
+Expected Output: true
+
+Test Case 4:
+Method: is_identifier
+Test Path: invalid identifier path
+Input: "123abc"
+Expected Output: false
+
+Test Case 5:
+Method: is_num_constant
+Test Path: valid number path
+Input: "123"
+Expected Output: true
+
+Test Case 6:
+Method: is_num_constant
+Test Path: invalid number path
+Input: "12a"
+Expected Output: false
+
+Test Case 7:
+Method: is_str_constant
+Test Path: valid string
+Input: "\"hello\""
+Expected Output: true
+
+Test Case 8:
+Method: is_str_constant
+Test Path: missing closing quote
+Input: "\"hello"
+Expected Output: true
+
+Test Case 9:
+Method: is_char_constant
+Test Path: valid char constant
+Input: "#a"
+Expected Output: true
+
+Test Case 10:
+Method: is_char_constant
+Test Path: invalid char constant
+Input: "#1"
+Expected Output: false
+
+Test Case 11:
+Method: is_comment
+Test Path: valid comment
+Input: ";this is comment"
+Expected Output: true
+
+Test Case 12:
+Method: is_comment
+Test Path: not a comment
+Input: "hello"
+Expected Output: false
+
+Test Case 13:
+Method: token_type
+Test Path: keyword path
+Input: "and"
+Expected Output: keyword
+
+Test Case 14:
+Method: token_type
+Test Path: identifier path
+Input: "abc"
+Expected Output: identifier
+
+Test Case 15:
+Method: token_type
+Test Path: number path
+Input: "123"
+Expected Output: num_constant
+
+Test Case 16:
+Method: token_type
+Test Path: string path
+Input: "\"hi\""
+Expected Output: str_constant
+
+Test Case 17:
+Method: token_type
+Test Path: char path
+Input: "#a"
+Expected Output: char_constant
+
+Test Case 18:
+Method: token_type
+Test Path: comment path
+Input: ";abc"
+Expected Output: comment
+
+Test Case 19:
+Method: token_type
+Test Path: error path
+Input: "@@@"
+Expected Output: error
+
+Test Case 20:
+Method: main / full program
+Test Path: keyword token
+Input File Content: and
+Expected Output:
+keyword,"and".
+
+Test Case 21:
+Method: main / full program
+Test Path: identifier token
+Input File Content: abc123
+Expected Output:
+identifier,"abc123".
+
+Test Case 22:
+Method: main / full program
+Test Path: number token
+Input File Content: 123
+Expected Output:
+numeric,123.
+
+Test Case 23:
+Method: main / full program
+Test Path: string token
+Input File Content: "hello"
+Expected Output:
+string,"hello".
+
+Test Case 24:
+Method: main / full program
+Test Path: comment token
+Input File Content: ;this is comment
+Expected Output:
+comment,";this is comment".
+
+Test Case 25:
+Method: main / full program
+Test Path: special symbol token
+Input File Content: [
+Expected Output:
+lsquare.
+
+Test Case 26:
+Method: main / full program
+Test Path: character constant token
+Input File Content: #a
+Expected Output:
+character,"a".
+
+Test Case 27:
+Method: main / full program
+Test Path: error token
+Input File Content: @@@
+Expected Output:
+error,"@@@".
+
+Test Case 28:
+Method: main / full program
+Test Path: multiple tokens
+Input File Content: and abc 123
+Expected Output:
+keyword,"and".
+identifier,"abc".
+numeric,123.
+
+Test Case 29:
+Method: main / full program
+Test Path: mixed tokens
+Input File Content: and [ #a "hi" ;comment
+Expected Output:
+keyword,"and".
+lsquare.
+character,"a".
+string,"hi".
+comment,";comment".

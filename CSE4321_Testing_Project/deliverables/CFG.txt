@@ -1,0 +1,684 @@
+METHOD 1: open_character_stream(String fname)
+
+Basic Blocks:
+
+B1: BufferedReader br = null;
+
+B2: if (fname == null)
+
+B3: br = new BufferedReader(new InputStreamReader(System.in));
+
+B4: FileReader fr = new FileReader(fname);
+    br = new BufferedReader(fr);
+
+B5: return br;
+
+Control Flow:
+
+B1 → B2
+B2 (true) → B3
+B2 (false) → B4
+B3 → B5
+B4 → 
+
+METHOD 2: get_char(BufferedReader br)
+
+Basic Blocks:
+
+B1: int ch = 0;
+
+B2: br.mark(4);
+    ch = br.read();
+
+B3: return ch;
+
+Control Flow:
+
+B1 → B2
+B2 → B3
+
+METHOD 3: unget_char(int ch, BufferedReader br)
+
+Basic Blocks:
+
+B1: br.reset();
+
+B2: return 0;
+
+Control Flow:
+
+B1 → B2
+
+METHOD 4: open_token_stream(String fname)
+
+Basic Blocks:
+
+B1: BufferedReader br;
+
+B2: if (fname == null || fname.equals(""))
+
+B3: br = open_character_stream(null);
+
+B4: br = open_character_stream(fname);
+
+B5: return br;
+
+Control Flow:
+
+B1 → B2
+B2 (true) → B3
+B2 (false) → B4
+B3 → B5
+B4 → B5
+
+METHOD 5: get_token(BufferedReader br)
+
+Basic Blocks:
+
+B1: Initialize variables:
+    int i = 0, j;
+    int id = 0;
+    int res = 0;
+    char ch = '\0';
+    StringBuilder sb = new StringBuilder();
+
+B2: res = get_char(br);
+
+B3: if (res == -1)
+
+B4: return null;
+
+Control Flow:
+
+B1 → B2
+B2 → B3
+B3 (true) → B4
+B3 (false) → continue to next 
+
+B5: ch = (char) res;
+
+B6: while (ch == ' ' || ch == '\n' || ch == '\r')
+
+B7: res = get_char(br);
+    ch = (char) res;
+
+B8: if (res == -1)
+
+B9: return null;
+
+Control Flow Continued:
+
+B3 (false) → B5
+B5 → B6
+B6 (true) → B7
+B7 → B6
+B6 (false) → B8
+B8 (true) → B9
+B8 (false) → continue to next par
+
+B10: sb.append(ch);
+
+B11: if (is_spec_symbol(ch) == true)
+
+B12: return sb.toString();
+
+B13: if (ch == '"')
+     id = 2;
+
+B14: if (ch == 59)
+     id = 1;
+
+B15: res = get_char(br);
+
+B16: if (res == -1)
+
+B17: unget_char(ch, br);
+     return sb.toString();
+
+Control Flow Continued:
+
+B8 (false) → B10
+B10 → B11
+B11 (true) → B12
+B11 (false) → B13
+B13 → B14
+B14 → B15
+B15 → B16
+B16 (true) → B17
+B16 (false) → continue to next part
+
+B18: ch = (char) res;
+
+B19: while (is_token_end(id, res) == false)
+
+B20: sb.append(ch);
+     br.mark(4);
+     res = get_char(br);
+
+B21: if (res == -1)
+
+B22: break;
+
+B23: ch = (char) res;
+
+Control Flow Continued:
+
+B16 (false) → B18
+B18 → B19
+B19 (true) → B20
+B20 → B21
+B21 (true) → B22
+B21 (false) → B23
+B23 → B19
+B19 (false) → continue to next part
+B22 → continue to next part
+
+B24: if (res == -1)
+
+B25: unget_char(ch, br);
+     return sb.toString();
+
+B26: if (is_spec_symbol(ch) == true)
+
+B27: unget_char(ch, br);
+     return sb.toString();
+
+B28: if (id == 1)
+
+B29: if (ch == '"')
+
+B30: sb.append(ch);
+
+B31: return sb.toString();
+
+Control Flow Continued:
+
+B19 (false) → B24
+B22 → B24
+B24 (true) → B25
+B24 (false) → B26
+B26 (true) → B27
+B26 (false) → B28
+B28 (true) → B29
+B29 (true) → B30
+B30 → B31
+B29 (false) → B31
+B28 (false) → continue to next part
+
+B32: if (id == 0 && ch == 59)
+
+B33: unget_char(ch, br);
+     return sb.toString();
+
+B34: return sb.toString();
+
+Control Flow Continued:
+
+B28 (false) → B32
+B32 (true) → B33
+B32 (false) → B34
+
+METHOD 6: is_token_end(int str_com_id, int res)
+
+Basic Blocks:
+
+B1: if (res == -1)
+
+B2: return true;
+
+B3: char ch = (char) res;
+
+B4: if (str_com_id == 1)
+
+B5: if (ch == '"' || ch == '\n' || ch == '\r' || ch == '\t')
+
+B6: return true;
+
+B7: return false;
+
+B8: if (str_com_id == 2)
+
+B9: if (ch == '\n' || ch == '\r' || ch == '\t')
+
+B10: return true;
+
+B11: return false;
+
+B12: if (is_spec_symbol(ch) == true)
+
+B13: return true;
+
+B14: if (ch == ' ' || ch == '\n' || ch == '\r' || ch == 59)
+
+B15: return true;
+
+B16: return false;
+
+Control Flow:
+
+B1 (true) → B2
+B1 (false) → B3
+B3 → B4
+B4 (true) → B5
+B5 (true) → B6
+B5 (false) → B7
+B4 (false) → B8
+B8 (true) → B9
+B9 (true) → B10
+B9 (false) → B11
+B8 (false) → B12
+B12 (true) → B13
+B12 (false) → B14
+B14 (true) → B15
+B14 (false) → B16
+
+METHOD 7: token_type(String tok)
+
+Basic Blocks:
+
+B1: if (is_keyword(tok))
+
+B2: return keyword;
+
+B3: if (is_spec_symbol(tok.charAt(0)))
+
+B4: return spec_symbol;
+
+B5: if (is_identifier(tok))
+
+B6: return identifier;
+
+B7: if (is_num_constant(tok))
+
+B8: return num_constant;
+
+B9: if (is_str_constant(tok))
+
+B10: return str_constant;
+
+B11: if (is_char_constant(tok))
+
+B12: return char_constant;
+
+B13: if (is_comment(tok))
+
+B14: return comment;
+
+B15: return error;
+
+Control Flow:
+
+B1 (true) → B2
+B1 (false) → B3
+B3 (true) → B4
+B3 (false) → B5
+B5 (true) → B6
+B5 (false) → B7
+B7 (true) → B8
+B7 (false) → B9
+B9 (true) → B10
+B9 (false) → B11
+B11 (true) → B12
+B11 (false) → B13
+B13 (true) → B14
+B13 (false) → B15
+
+METHOD 8: print_token(String tok)
+
+Basic Blocks:
+
+B1: int type;
+    type = token_type(tok);
+
+B2: if (type == error)
+
+B3: print error output
+
+B4: if (type == keyword)
+
+B5: print keyword output
+
+B6: if (type == spec_symbol)
+
+B7: print_spec_symbol(tok)
+
+B8: if (type == identifier)
+
+B9: print identifier output
+
+B10: if (type == num_constant)
+
+B11: print numeric output
+
+B12: if (type == str_constant)
+
+B13: print string output
+
+B14: if (type == char_constant)
+
+B15: print character output
+
+B16: if (type == comment)
+
+B17: print comment output
+
+B18: End method
+
+Control Flow:
+
+B1 → B2
+B2 (true) → B3
+B2 (false) → B4
+B3 → B4
+B4 (true) → B5
+B4 (false) → B6
+B5 → B6
+B6 (true) → B7
+B6 (false) → B8
+B7 → B8
+B8 (true) → B9
+B8 (false) → B10
+B9 → B10
+B10 (true) → B11
+B10 (false) → B12
+B11 → B12
+B12 (true) → B13
+B12 (false) → B14
+B13 → B14
+B14 (true) → B15
+B14 (false) → B16
+B15 → B16
+B16 (true) → B17
+B16 (false) → B18
+B17 → B18
+METHOD 9: is_comment(String ident)
+
+Basic Blocks:
+
+B1: if (ident.charAt(0) == 59)
+
+B2: return true;
+
+B3: return false;
+
+Control Flow:
+
+B1 (true) → B2
+B1 (false) → B3
+
+METHOD 10: is_keyword(String str)
+
+Basic Blocks:
+
+B1: if (str.equals("and") || str.equals("or") || str.equals("if") ||
+        str.equals("xor") || str.equals("lambda") || str.equals("=>"))
+
+B2: return true;
+
+B3: return false;
+
+Control Flow:
+
+B1 (true) → B2
+B1 (false) → B3
+METHOD 11: is_char_constant(String str)
+
+Basic Blocks:
+
+B1: if (str.length() > 2 || (str.charAt(0) == '#' && Character.isLetter(str.charAt(1))))
+
+B2: return true;
+
+B3: return false;
+
+Control Flow:
+
+B1 (true) → B2
+B1 (false) → B3
+METHOD 12: is_num_constant(String str)
+
+Basic Blocks:
+
+B1: int i = 1;
+
+B2: if (Character.isDigit(str.charAt(0)))
+
+B3: while (i < str.length() && str.charAt(i) != '\0')
+
+B4: if (Character.isDigit(str.charAt(i+1)))
+
+B5: i++;
+
+B6: return false;
+
+B7: return true;
+
+B8: return false;
+
+Control Flow:
+
+B1 → B2
+B2 (true) → B3
+B2 (false) → B8
+B3 (true) → B4
+B3 (false) → B7
+B4 (true) → B5
+B4 (false) → B6
+B5 → B3
+
+METHOD 13: is_str_constant(String str)
+
+Basic Blocks:
+
+B1: int i = 1;
+
+B2: if (str.charAt(0) == '"')
+
+B3: while (i < str.length() && str.charAt(i) != '\0')
+
+B4: if (str.charAt(i) == '"')
+
+B5: return true;
+
+B6: i++;
+
+B7: return true;
+
+B8: return false;
+
+Control Flow:
+
+B1 → B2
+B2 (true) → B3
+B2 (false) → B8
+B3 (true) → B4
+B3 (false) → B7
+B4 (true) → B5
+B4 (false) → B6
+B6 → B3
+METHOD 14: is_identifier(String str)
+
+Basic Blocks:
+
+B1: int i = 1;
+
+B2: if (Character.isLetter(str.charAt(0)))
+
+B3: while (i < str.length() && str.charAt(i) != '\0')
+
+B4: if (Character.isLetter(str.charAt(i)) || Character.isDigit(str.charAt(i)))
+
+B5: i++;
+
+B6: return false;
+
+B7: return false;
+
+B8: return true;
+
+Control Flow:
+
+B1 → B2
+B2 (true) → B3
+B2 (false) → B8
+B3 (true) → B4
+B3 (false) → B7
+B4 (true) → B5
+B4 (false) → B6
+B5 → B3
+METHOD 15: print_spec_symbol(String str)
+
+Basic Blocks:
+
+B1: if (str.equals(")"))
+
+B2: print "lparen."
+    return;
+
+B3: if (str.equals(")"))
+
+B4: print "rparen."
+    return;
+
+B5: if (str.equals("["))
+
+B6: print "lsquare."
+    return;
+
+B7: if (str.equals("]"))
+
+B8: print "rsquare."
+    return;
+
+B9: if (str.equals("'"))
+
+B10: print "quote."
+     return;
+
+B11: if (str.equals("`"))
+
+B12: print "bquote."
+     return;
+
+B13: if (str.equals(","))
+
+B14: print "comma."
+     return;
+
+B15: End method
+
+Control Flow:
+
+B1 (true) → B2
+B1 (false) → B3
+B3 (true) → B4
+B3 (false) → B5
+B5 (true) → B6
+B5 (false) → B7
+B7 (true) → B8
+B7 (false) → B9
+B9 (true) → B10
+B9 (false) → B11
+B11 (true) → B12
+B11 (false) → B13
+B13 (true) → B14
+B13 (false) → B15
+METHOD 16: is_spec_symbol(char c)
+
+Basic Blocks:
+
+B1: if (c == '(')
+
+B2: return true;
+
+B3: if (c == ')')
+
+B4: return true;
+
+B5: if (c == '[')
+
+B6: return true;
+
+B7: if (c == ']')
+
+B8: return true;
+
+B9: if (c == '/')
+
+B10: return true;
+
+B11: if (c == '`')
+
+B12: return true;
+
+B13: if (c == ',')
+
+B14: return true;
+
+B15: return false;
+
+Control Flow:
+
+B1 (true) → B2
+B1 (false) → B3
+B3 (true) → B4
+B3 (false) → B5
+B5 (true) → B6
+B5 (false) → B7
+B7 (true) → B8
+B7 (false) → B9
+B9 (true) → B10
+B9 (false) → B11
+B11 (true) → B12
+B11 (false) → B13
+B13 (true) → B14
+B13 (false) → B15
+METHOD 17: main(String[] args)
+
+Basic Blocks:
+
+B1: String fname = null;
+
+B2: if (args.length == 0)
+
+B3: fname = new String();
+
+B4: else if (args.length == 1)
+
+B5: fname = args[0];
+
+B6: else
+
+B7: print error message
+
+B8: Printtokens t = new Printtokens();
+
+B9: BufferedReader br = t.open_token_stream(fname);
+
+B10: String tok = t.get_token(br);
+
+B11: while (tok != null)
+
+B12: t.print_token(tok);
+
+B13: tok = t.get_token(br);
+
+B14: End
+
+Control Flow:
+
+B1 → B2
+B2 (true) → B3
+B2 (false) → B4
+B4 (true) → B5
+B4 (false) → B6
+B3 → B8
+B5 → B8
+B6 → B8
+B8 → B9
+B9 → B10
+B10 → B11
+B11 (true) → B12
+B12 → B13
+B13 → B11
+B11 (false) → B14
